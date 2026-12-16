@@ -3,84 +3,101 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QUOTEX KING AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08111f;color:white;font-family:Arial,sans-serif;padding:18px}
-header{text-align:center;padding:20px 5px}
-h1{color:#00e6a0;margin:8px}
-.sub{color:#9aadc2}
-.card{background:#142238;border:1px solid #263c56;border-radius:14px;padding:18px;margin:15px auto;max-width:520px}
-h2{color:#00e6a0;margin-top:0}
-.status{color:#ffca62;font-weight:bold}
-input,select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
+body{margin:0;background:#07111f;color:white;font-family:Arial;padding:18px}
+.card{background:#14243a;padding:18px;border-radius:14px;margin:15px auto;max-width:520px}
+h1,h2{color:#00e6a0;text-align:center}
+input,select,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
 input,select{background:#263950;color:white}
-button{background:#00c98b;color:#06131d;font-weight:bold}
-.signal{font-size:22px;font-weight:bold;color:#ffca62}
-small{color:#a9bbce}
-footer{text-align:center;color:#8da1b8;padding:20px;font-size:12px}
+button{background:#00d49a;color:#07111f;font-weight:bold}
+.center{text-align:center}
+.signal{font-size:25px;font-weight:bold;text-align:center}
+.muted{color:#a9bbce;text-align:center}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header>
+
+<div class="card" id="login">
 <h1>👑 QUOTEX KING AI</h1>
-<p class="sub">AI & Manual Signals | Urdu + English</p>
-</header>
+<p class="center">Private Login</p>
+<input id="pass" type="password" placeholder="Enter your password">
+<button onclick="login()">LOGIN</button>
+<p class="muted">Apna password kisi ko na batayein.</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h1>👑 QUOTEX KING AI</h1>
+<p class="muted">Private AI Signal Dashboard</p>
 
 <div class="card">
-<h2>📡 AI Market Analysis</h2>
-<p class="status">OTC DATA NOT CONNECTED</p>
-<p>Real AI signals ke liye reliable live market data zaroori hai.</p>
-<p>AI Signal: <b>WAIT</b></p>
-<small>No fake live signals. Data connection coming soon.</small>
+<h2>AI MARKET</h2>
+<p class="center">Market Data: NOT CONNECTED</p>
+<p class="signal">AI: WAIT</p>
+<p class="muted">Live OTC data aur AI service abhi connect nahi hain.</p>
 </div>
 
 <div class="card">
-<h2>✍️ Manual Signal</h2>
+<h2>OTC PAIRS</h2>
 <select id="pair">
 <option>EUR/USD OTC</option>
 <option>GBP/USD OTC</option>
 <option>USD/JPY OTC</option>
 <option>AUD/USD OTC</option>
-</select>
-<select id="direction">
-<option value="WAIT">WAIT</option>
-<option value="CALL">CALL 🟢</option>
-<option value="PUT">PUT 🔴</option>
+<option>USD/CHF OTC</option>
+<option>NZD/USD OTC</option>
+<option>USD/CAD OTC</option>
+<option>EUR/JPY OTC</option>
+<option>GBP/JPY OTC</option>
+<option>EUR/GBP OTC</option>
 </select>
 <select id="expiry">
+<option>30 Seconds</option>
 <option>1 Minute</option>
+<option>2 Minutes</option>
+<option>3 Minutes</option>
 <option>5 Minutes</option>
+<option>10 Minutes</option>
+<option>15 Minutes</option>
+<option>30 Minutes</option>
 </select>
-<button onclick="publish()">Publish Signal</button>
-<p id="result" class="signal">WAIT</p>
-<small>Manual signal sirf isi browser mein nazar aayega.</small>
+<p class="center">Signal: <b id="signal">WAIT</b></p>
+<p class="muted">Real AI signal ke liye live data connection zaroori hai.</p>
 </div>
 
 <div class="card">
-<h2>📚 Signal History</h2>
-<div id="history">No signals yet.</div>
+<h2>MANUAL SIGNAL</h2>
+<select id="direction">
+<option>CALL</option>
+<option>PUT</option>
+</select>
+<button onclick="publish()">Publish Manual Signal</button>
+<p id="result" class="signal">No signal</p>
+</div>
+<button onclick="logout()">LOGOUT</button>
 </div>
 
-<footer>
-QUOTEX KING AI © 2026<br>
-Trading involves risk. No profit is guaranteed.
-</footer>
-
 <script>
+const PASSWORD="CHANGE-ME-123";
+function login(){
+if(document.getElementById("pass").value===PASSWORD){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}else{alert("Wrong password");}
+}
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("pass").value="";
+}
 function publish(){
-let pair=document.getElementById("pair").value;
-let direction=document.getElementById("direction").value;
-let expiry=document.getElementById("expiry").value;
-let time=new Date().toLocaleTimeString();
-let result=document.getElementById("result");
-result.textContent=pair+" — "+direction+" — "+expiry;
-let history=document.getElementById("history");
-if(history.textContent==="No signals yet.") history.textContent="";
-let item=document.createElement("p");
-item.textContent=time+" | "+pair+" | "+direction+" | "+expiry;
-history.prepend(item);
+let p=document.getElementById("pair").value;
+let d=document.getElementById("direction").value;
+let e=document.getElementById("expiry").value;
+document.getElementById("result").textContent=p+" | "+d+" | "+e;
 }
 </script>
 </body>
