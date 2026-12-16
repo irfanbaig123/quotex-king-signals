@@ -3,69 +3,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QUOTEX KING AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:white;font-family:Arial;padding:18px}
-.card{background:#14243a;padding:18px;border-radius:14px;margin:15px auto;max-width:520px}
-h1,h2{color:#00e6a0;text-align:center}
-input,select,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
-input,select{background:#263950;color:white}
+body{margin:0;background:#07111f;color:white;font-family:Arial;padding:15px}
+header{text-align:center;padding:20px}
+h1{color:#00e6a0}
+.card{background:#14243a;padding:16px;border-radius:14px;margin:14px 0}
+h2{color:#00e6a0;font-size:19px}
+select,input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
+select,input{background:#263950;color:white}
 button{background:#00d49a;color:#07111f;font-weight:bold}
 .center{text-align:center}
 .signal{font-size:25px;font-weight:bold;text-align:center}
-.muted{color:#a9bbce;text-align:center}
-.hidden{display:none}
+.muted{color:#a9bbce;font-size:13px}
 </style>
 </head>
 <body>
-
-<div class="card" id="login">
+<header>
 <h1>👑 QUOTEX KING AI</h1>
-<p class="center">Private Login</p>
-<input id="pass" type="password" placeholder="Enter your password">
-<button onclick="login()">LOGIN</button>
-<p class="muted">Apna password kisi ko na batayein.</p>
-</div>
-
-<div id="dashboard" class="hidden">
-<h1>👑 QUOTEX KING AI</h1>
-<p class="muted">Private AI Signal Dashboard</p>
+<p>PERSONAL TRADING DASHBOARD</p>
+</header>
 
 <div class="card">
-<h2>AI MARKET</h2>
-<p class="center">Market Data: NOT CONNECTED</p>
-<p class="signal">AI: WAIT</p>
-<p class="muted">Live OTC data aur AI service abhi connect nahi hain.</p>
+<h2>FOREX LIVE MARKET</h2>
+<select id="market">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>USD/CAD</option>
+<option>XAU/USD GOLD</option>
+</select>
+<div class="center">
+<h2 id="price">Live price not connected</h2>
+<p class="muted">Forex data provider connection required</p>
+</div>
 </div>
 
 <div class="card">
-<h2>OTC PAIRS</h2>
+<h2>AI MARKET ANALYSIS</h2>
+<p class="center">Market status</p>
+<div class="signal" id="status">DATA NOT CONNECTED</div>
+<p class="muted center">Real market data ke baghair signal generate nahi hoga.</p>
+</div>
+
+<div class="card">
+<h2>QUOTEX OTC</h2>
 <select id="pair">
 <option>EUR/USD OTC</option>
 <option>GBP/USD OTC</option>
 <option>USD/JPY OTC</option>
 <option>AUD/USD OTC</option>
-<option>USD/CHF OTC</option>
-<option>NZD/USD OTC</option>
-<option>USD/CAD OTC</option>
 <option>EUR/JPY OTC</option>
-<option>GBP/JPY OTC</option>
-<option>EUR/GBP OTC</option>
 </select>
-<select id="expiry">
-<option>30 Seconds</option>
-<option>1 Minute</option>
-<option>2 Minutes</option>
-<option>3 Minutes</option>
-<option>5 Minutes</option>
-<option>10 Minutes</option>
-<option>15 Minutes</option>
-<option>30 Minutes</option>
-</select>
-<p class="center">Signal: <b id="signal">WAIT</b></p>
-<p class="muted">Real AI signal ke liye live data connection zaroori hai.</p>
+<p class="muted center">OTC live data connection required</p>
 </div>
 
 <div class="card">
@@ -74,30 +67,23 @@ button{background:#00d49a;color:#07111f;font-weight:bold}
 <option>CALL</option>
 <option>PUT</option>
 </select>
-<button onclick="publish()">Publish Manual Signal</button>
-<p id="result" class="signal">No signal</p>
+<button onclick="publish()">PUBLISH MANUAL SIGNAL</button>
+<p class="signal" id="result">No signal</p>
 </div>
-<button onclick="logout()">LOGOUT</button>
+
+<div class="card">
+<h2>SIGNAL HISTORY</h2>
+<p id="history">No signals yet</p>
 </div>
 
 <script>
-const PASSWORD="CHANGE-ME-123";
-function login(){
-if(document.getElementById("pass").value===PASSWORD){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-}else{alert("Wrong password");}
-}
-function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-document.getElementById("pass").value="";
-}
 function publish(){
-let p=document.getElementById("pair").value;
-let d=document.getElementById("direction").value;
-let e=document.getElementById("expiry").value;
-document.getElementById("result").textContent=p+" | "+d+" | "+e;
+let pair=document.getElementById("pair").value;
+let direction=document.getElementById("direction").value;
+let time=new Date().toLocaleTimeString();
+let result=pair+" | "+direction+" | "+time;
+document.getElementById("result").textContent=result;
+document.getElementById("history").textContent=result;
 }
 </script>
 </body>
