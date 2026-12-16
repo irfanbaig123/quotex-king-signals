@@ -1,191 +1,36 @@
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QUOTEX KING AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRFAN QUOTEX</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:14px;background:#07111f;color:white;font-family:Arial}
-header{text-align:center;color:#00e6a0}
-.card{background:#14243a;border:1px solid #24496b;border-radius:14px;padding:15px;margin:13px 0}
-h2{color:#00e6a0;font-size:18px}
-select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
-select{background:#263950;color:white}
-button{background:#00df91;color:#06121e;font-weight:bold}
-.price{font-size:26px;text-align:center;font-weight:bold;margin:15px}
-.status{text-align:center;color:#ffc65c}
-#chart{width:100%;height:230px;background:#091525;border-radius:8px}
-.signal{text-align:center;font-size:30px;font-weight:bold;padding:15px}
-.small{font-size:12px;color:#a9bbce;text-align:center}
-.green{color:#00e6a0}.red{color:#ff5268}
+body{margin:0;background:#08111f;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#00e5a0}
+.panel{background:#14243a;padding:22px;border-radius:14px;margin:20px auto;max-width:420px}
+button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:9px;font-size:18px;font-weight:bold}
+.call{background:#00c878;color:white}
+.put{background:#ed4141;color:white}
+.no{background:#536477;color:white}
+#result{font-size:25px;margin:20px}
 </style>
 </head>
 <body>
-<header>
-<h1>👑 QUOTEX KING AI</h1>
-<p>PERSONAL TRADING SIGNAL SYSTEM</p>
-</header>
-
-<div class="card">
-<h2>SELECT MARKET</h2>
-<select id="pair">
-<option value="EURUSD">EUR/USD</option>
-<option value="GBPUSD">GBP/USD</option>
-<option value="USDJPY">USD/JPY</option>
-<option value="AUDUSD">AUD/USD</option>
-<option value="USDCAD">USD/CAD</option>
-<option value="XAUUSD">GOLD XAU/USD</option>
-</select>
-<div class="price" id="price">Loading price...</div>
-<div class="status" id="market">Connecting...</div>
+<h1>IRFAN QUOTEX</h1>
+<p>QUOTEX SIGNAL PROJECT</p>
+<div class="panel">
+<h2>Manual Signals</h2>
+<button class="call" onclick="signal('CALL')">CALL</button>
+<button class="put" onclick="signal('PUT')">PUT</button>
+<button class="no" onclick="signal('NO SIGNAL')">NO SIGNAL</button>
+<div id="result">Signal yahan nazar aayega</div>
 </div>
-
-<div class="card">
-<h2>LIVE CANDLE CHART</h2>
-<select id="tf">
-<option value="1m">1 Minute</option>
-<option value="5m">5 Minutes</option>
-<option value="15m">15 Minutes</option>
-<option value="1h">1 Hour</option>
-</select>
-<canvas id="chart"></canvas>
-<p class="small">Forex / Gold indicative market data</p>
-</div>
-
-<div class="card">
-<h2>SIGNAL EXPIRY</h2>
-<select id="expiry">
-<option>30 Seconds</option>
-<option>1 Minute</option>
-<option>2 Minutes</option>
-<option>3 Minutes</option>
-<option>5 Minutes</option>
-<option>10 Minutes</option>
-<option>15 Minutes</option>
-<option>30 Minutes</option>
-</select>
-<button onclick="analyse()">🤖 GET AI SIGNAL</button>
-<div class="signal" id="signal">NO SIGNAL</div>
-<p class="status" id="reason">Press GET SIGNAL to analyze market</p>
-<p class="small" id="details"></p>
-</div>
-
-<div class="card">
-<h2>QUOTEX OTC</h2>
-<div class="signal">NOT CONNECTED</div>
-<p class="small">OTC ke liye Quotex-compatible reliable data feed abhi available nahi.</p>
-</div>
-
-<div class="card">
-<h2>SIGNAL HISTORY</h2>
-<div id="history" class="small">No signals yet</div>
-</div>
-
 <script>
-const base="https://biquote.io/api/";
-const $=id=>document.getElementById(id);
-let bars=[];
-let lastQuote=null;
-
-async function load(){
- const symbol=$("pair").value;
- const interval=$("tf").value;
- $("market").textContent="Checking live data...";
- try{
-  const [p,c]=await Promise.all([
-   fetch(base+symbol+"?allowStale=false"),
-   fetch(base+symbol+"/ohlc?interval="+interval+"&limit=100")
-  ]);
-  if(!p.ok||!c.ok)throw Error("Data unavailable");
-  const quote=await p.json();
-  const candles=await c.json();
-  if(quote.stale||quote.marketState!=="open")throw Error("Market closed or old data");
-  lastQuote=quote;
-  bars=(candles.bars||[]).filter(x=>!x.isOpen);
-  if(bars.length<30)throw Error("Not enough candles");
-  $("price").textContent=Number(quote.mid).toFixed(symbol==="USDJPY"?3:2+3*(symbol!=="XAUUSD"));
-  $("market").textContent="LIVE DATA • "+quote.source;
-  draw();
- }catch(e){
-  lastQuote=null;
-  bars=[];
-  $("price").textContent="Unavailable";
-  $("market").textContent=e.message;
-  draw();
- }
+function signal(value){
+document.getElementById("result").innerText=value;
 }
-
-function draw(){
- const c=$("chart"),ctx=c.getContext("2d");
- const w=c.clientWidth,h=230,s=window.devicePixelRatio||1;
- c.width=w*s;c.height=h*s;
- ctx.setTransform(s,0,0,s,0,0);
- ctx.clearRect(0,0,w,h);
- if(!bars.length){
-  ctx.fillStyle="white";ctx.fillText("No live candle data",15,30);return;
- }
- const hi=Math.max(...bars.map(b=>b.high));
- const lo=Math.min(...bars.map(b=>b.low));
- const y=v=>h-12-(v-lo)/(hi-lo||1)*(h-24);
- const step=w/bars.length;
- bars.forEach((b,i)=>{
-  const x=i*step+step/2;
-  const col=b.close>=b.open?"#00e6a0":"#ff5268";
-  ctx.strokeStyle=col;ctx.fillStyle=col;
-  ctx.beginPath();ctx.moveTo(x,y(b.high));ctx.lineTo(x,y(b.low));ctx.stroke();
-  ctx.fillRect(x-step*.3,Math.min(y(b.open),y(b.close)),Math.max(2,step*.6),Math.max(2,Math.abs(y(b.open)-y(b.close))));
- });
-}
-
-function ema(values,period){
- let k=2/(period+1),v=values[0];
- for(let i=1;i<values.length;i++)v=values[i]*k+v*(1-k);
- return v;
-}
-
-function rsi(values){
- let gains=0,losses=0;
- for(let i=values.length-14;i<values.length;i++){
-  let d=values[i]-values[i-1];
-  if(d>0)gains+=d;else losses-=d;
- }
- if(losses===0)return 100;
- return 100-100/(1+gains/losses);
-}
-
-function analyse(){
- if(!lastQuote||bars.length<30){
-  $("signal").textContent="NO SIGNAL";
-  $("reason").textContent="Fresh live market data unavailable";
-  return;
- }
- const closes=bars.map(b=>b.close);
- const fast=ema(closes.slice(-40),9);
- const slow=ema(closes.slice(-40),21);
- const strength=rsi(closes);
- const last=bars[bars.length-1];
- let result="NO SIGNAL",why="Market conditions unclear";
- if(fast>slow&&strength>=52&&strength<=68&&last.close>last.open){
-  result="CALL";why="Bullish trend and candle confirmation";
- }else if(fast<slow&&strength>=32&&strength<=48&&last.close<last.open){
-  result="PUT";why="Bearish trend and candle confirmation";
- }
- $("signal").textContent=result;
- $("signal").className="signal "+(result==="CALL"?"green":result==="PUT"?"red":"");
- $("reason").textContent=why;
- $("details").textContent="Price: "+lastQuote.mid+" | RSI: "+strength.toFixed(1)+" | EMA 9/21: "+fast.toFixed(5)+" / "+slow.toFixed(5)+" | Expiry: "+$("expiry").value;
- const entry=document.createElement("p");
- entry.textContent=new Date().toLocaleTimeString()+" — "+$("pair").value+" — "+result+" — "+$("expiry").value;
- $("history").prepend(entry);
-}
-$("pair").addEventListener("change",load);
-$("tf").addEventListener("change",load);
-load();
-setInterval(load,30000);
-window.addEventListener("resize",draw);
 </script>
 </body>
 </html>
